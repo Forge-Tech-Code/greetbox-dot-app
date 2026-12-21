@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <!-- What chat apps show beside the link. They never see the card, which is after the # in the address. -->
+    <meta property="og:title" content="A card for you" />
+    <meta property="og:description" content="Tap to open the envelope." />
+    <meta property="og:image" content="https://greetbox.app/card/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>A card for you</title>
+    <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+    <link rel="stylesheet" href="card.css" />
+  </head>
+  <body data-scene="village">
+    <template id="card">
+      <article class="card" tabindex="-1">
+        <div class="front"><h1 class="title"></h1></div>
+        <div class="inside"><p class="to"></p><p class="message"></p><p class="from"></p></div>
+      </article>
+    </template>
+    <main id="viewer" hidden>
+      <div id="opened">
+        <button type="button" class="envelope">
+          <span class="flap"></span><span class="seal"></span><span class="address"></span><span class="cue">Tap to open</span>
+        </button>
+      </div>
+      <a id="own" class="button" href="../" hidden>Send a card with Greetbox</a>
+    </main>
+    <main id="broken" hidden>
+      <h1>Part of this card is missing</h1>
+      <p>The link was cut short on its way to you. Ask the person who sent it to send it again.</p>
+      <a class="button" href="../">What is Greetbox?</a>
+    </main>
+    <noscript>Turn on JavaScript to open this card.</noscript>
+    <script src="cards.js"></script>
+    <script src="scenes.js"></script>
+    <script src="open.js"></script>
+  </body>
+</html>

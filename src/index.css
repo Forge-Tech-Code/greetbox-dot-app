@@ -1,0 +1,71 @@
+@font-face { font-family: Atkinson; font-weight: 200 800; font-display: swap; src: url('../fonts/atkinson-latin.woff2') format('woff2'); }
+@font-face { font-family: Atkinson; font-weight: 200 800; font-display: swap; src: url('../fonts/atkinson-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C0; }
+
+/* Navy, blush and red are the app's icon. The green is the app's buttons. */
+:root { --navy: #0E2141; --blush: #F2CDBF; --red: #B3303A; --green: #14523B; --ink: #12241D; --soft: #43564D; --mist: #EAF1ED;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'URW Palladio L', P052, Georgia, serif; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.2rem/1.5 Atkinson, system-ui, sans-serif; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2 { line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); }
+h3 { font-size: 1.3rem; line-height: 1.25; }
+a { color: var(--green); text-underline-offset: 3px; }
+:focus-visible { outline: 4px solid #E89A1C; outline-offset: 3px; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+.name { font-size: 1.5rem; font-weight: 700; }
+
+/* 60px tall or more, like the app's, for unsteady hands. */
+.play, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.75rem; padding: 0.7rem 1.75rem; border-radius: 0.9rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; }
+.play { background: var(--green); color: #fff; }
+.button { border: 2px solid var(--green); background: #fff; }
+
+.hero { overflow: hidden; background: var(--navy); color: #fff; }
+.hero .wrap { display: grid; gap: 3rem; padding-block: 2rem 4rem; }
+.say { display: grid; gap: 1.4rem; justify-items: start; align-content: center; min-width: 0; }
+.say h1 { font-size: clamp(2.3rem, 7vw, 4rem); }
+.say p:not(.name) { max-width: 32rem; color: #DCE4F0; }
+.hero .play { background: var(--blush); color: var(--navy); }
+.fan { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; width: 100%; max-width: 34rem; margin: 0 auto; }
+.fan figure { position: relative; grid-row: 1; grid-column: 1 / 7; border: 0.3rem solid #fff; border-radius: 0.8rem; overflow: hidden; background: var(--navy); box-shadow: 0 12px 40px #0007; container-type: inline-size; transform: rotate(-7deg); }
+.fan figure:nth-child(2) { z-index: 1; grid-column: 4 / 10; transform: translateY(-6%); }
+.fan figure:nth-child(3) { grid-column: 7 / 13; transform: rotate(7deg); }
+.fan img, .occasions img { display: block; width: 100%; height: auto; }
+.fan figcaption { position: absolute; inset: 7% 8% auto; font: italic 600 9cqi/1.1 var(--serif); text-align: center; text-wrap: balance; }
+/* The outer two are half covered, so their words would be cut off. */
+.fan figure:not(:nth-child(2)) figcaption { display: none; }
+
+main > .wrap { padding-block: 4.5rem; }
+.steps ol { display: grid; gap: 2rem 3rem; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-bottom: 0.9rem; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; }
+.steps p { margin-top: 0.4rem; color: var(--soft); }
+
+.open { background: var(--blush); color: var(--navy); }
+.open .wrap, .price { display: grid; gap: 1.3rem; justify-items: start; padding-block: 3.5rem; }
+.open p, .price p { max-width: 40rem; }
+.open .button { border-color: var(--navy); color: var(--navy); }
+
+.occasions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: 1.5rem 1.25rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.occasions img { border: 1px solid #D5DFD9; border-radius: 0.9rem; }
+.occasions h3 { margin-top: 0.7rem; }
+main > .price { padding-top: 0; }
+
+footer { padding: 2.5rem 1.25rem; background: var(--mist); text-align: center; overflow-wrap: anywhere; }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2rem; margin-bottom: 0.75rem; }
+
+.prose { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; overflow-wrap: break-word; }
+.prose .name { text-decoration: none; }
+.prose h1 { margin-top: 2rem; font-size: clamp(2rem, 7vw, 2.6rem); }
+.prose h2 { margin-top: 2.25rem; font-size: 1.5rem; }
+.prose p, .prose ul { margin: 1rem 0 0; }
+.prose ul { padding-left: 1.4rem; }
+.prose li + li { margin-top: 0.6rem; }
+.prose .lede { color: var(--soft); }
+
+@media (min-width: 56rem) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); padding-block: 4rem 5rem; }
+  .steps ol { grid-template-columns: repeat(3, 1fr); }
+  .occasions { grid-template-columns: repeat(6, 1fr); }
+}

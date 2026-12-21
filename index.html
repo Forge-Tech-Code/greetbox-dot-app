@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Only what every page shares. Title, description, canonical and Open Graph are per page, in src/components/Seo.jsx. -->
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="./fonts/atkinson-latin.woff2" crossorigin />
+    <!-- Cards sent from app 1.0.1 and in scheduled emails link to the home page: pass them on. -->
+    <script>if (location.hash.length > 20) location.replace('./card/' + location.hash)</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
