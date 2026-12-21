@@ -4,7 +4,7 @@ The website for Greetbox: landing page, privacy policy, terms, and the page that
 Deployed to GitHub Pages at https://greetbox.app/.
 
 ```bash
-source ~/.nvm/nvm.sh   # Node 24
+source ~/.nvm/nvm.sh && nvm use 26  # Node 26
 npm ci && npm run dev  # http://localhost:5173
 npm run build          # prerenders to dist/
 npm test               # checks dist/, so build first

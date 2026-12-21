@@ -9,7 +9,7 @@ lives or how it is built. Commit messages carry no `Co-Authored-By` or session t
 ## Commands
 
 ```bash
-source ~/.nvm/nvm.sh && npm ci && npm run build && npm test
+source ~/.nvm/nvm.sh && nvm use 26 && npm ci && npm run build && npm test
 ```
 
 `npm run build && npm test` is the gate, and `.github/workflows/ci.yml` runs it on every push. The tests read the
