@@ -5,7 +5,7 @@ export const site = {
   // The github.io project-pages path, which the same build must also work under.
   subPath: '/greetbox-dot-app/',
   pages: [
-    { path: '/', lang: 'en', indexable: true, minText: 500, jsonLd: false },
+    { path: '/', lang: 'en', indexable: true, minText: 500 },
     { path: '/privacy/', lang: 'en', indexable: true, minText: 500, minDescription: 20, jsonLd: false },
     { path: '/terms/', lang: 'en', indexable: true, minText: 500, minDescription: 20, jsonLd: false },
   ],

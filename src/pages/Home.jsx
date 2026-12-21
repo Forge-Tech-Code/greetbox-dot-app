@@ -2,12 +2,13 @@ import Layout from '../components/Layout'
 import PlayButton from '../components/PlayButton'
 import Seo from '../components/Seo'
 import { asset } from '../images'
+import { site } from '../siteInfo'
 
-/** Real cards from the app, with the words they come with. */
+/** Real cards from the app: picture, the words it comes with, alt text. */
 const FRONT = [
-  ['fox', 'Sleep Tight, Merry Christmas'],
-  ['bearcake', 'Baked Just for You'],
-  ['flowercart', 'A Cartful of Birthday Wishes'],
+  ['fox', 'Sleep Tight, Merry Christmas', 'Christmas card: a fox asleep in the snow under a lantern-lit tree'],
+  ['bearcake', 'Baked Just for You', 'Birthday card: a bear in an apron carrying a cake with candles'],
+  ['flowercart', 'A Cartful of Birthday Wishes', 'Birthday card: a wooden cart full of flowers under a string of lights'],
 ]
 
 const STEPS = [
@@ -17,20 +18,41 @@ const STEPS = [
 ]
 
 const OCCASIONS = [
-  ['bears', 'Christmas'], ['popper', 'New Year'], ['rosestem', "Valentine's Day"],
-  ['peonies', 'Birthday'], ['teacup', 'Thinking of you'], ['irises', 'Sympathy'],
+  ['bears', 'Christmas', 'Two polar bears under the northern lights'],
+  ['popper', 'New Year', 'A party popper with streamers and confetti'],
+  ['rosestem', "Valentine's Day", 'A single red rose'],
+  ['peonies', 'Birthday', 'Pink peonies and white roses in a blue jug'],
+  ['teacup', 'Thinking of you', 'A cup of tea with a sprig of lavender'],
+  ['irises', 'Sympathy', 'Two blue irises'],
 ]
 
 // A card for Emma from Grandma, encoded the way the app does it.
 const SAMPLE = 'eyJzY2VuZSI6InRlYWN1cCIsInRvIjoiRW1tYSIsImZyb20iOiJHcmFuZG1hIiwidGl0bGUiOiJUaGlua2luZyBvZiBZb3UiLCJtZXNzYWdlIjoiVGhlIGtldHRsZSBpcyBvbiBhbmQgSSBhbSB0aGlua2luZyBvZiB5b3UuIENvbWUgYW5kIHNlZSBtZSBzb29uLCBhbmQgYnJpbmcgeW91ciBzdG9yaWVzLiJ9'
 
-const Picture = ({ name, eager }) =>
-  <img src={asset(`cards/${name}.webp`)} alt="" width="832" height="1040" loading={eager ? 'eager' : 'lazy'} />
+const Picture = ({ name, alt, eager }) =>
+  <img src={asset(`cards/${name}.webp`)} alt={alt} width="832" height="1040" loading={eager ? 'eager' : 'lazy'} />
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: site.name, url: site.url },
+    {
+      '@type': 'MobileApplication',
+      name: site.name,
+      url: site.url,
+      operatingSystem: 'Android 8.0+',
+      applicationCategory: 'LifestyleApplication',
+      installUrl: site.playUrl,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@type': 'Organization', name: site.company, url: site.companyUrl },
+    },
+  ],
+}
 
 export default function Home() {
   return (
     <Layout>
-      <Seo title="Greetbox: greeting cards for Android" description="Choose a picture, write a few words, and send a card to someone you love. They open it on any phone or computer, with nothing to install." />
+      <Seo title="Greetbox: a greeting card app for Android" description="Choose a picture, write a few words, and send a card to someone you love. They open it on any phone or computer, with nothing to install." jsonLd={jsonLd} />
       <main>
         <section className="hero">
           <div className="wrap">
@@ -41,7 +63,7 @@ export default function Home() {
               <PlayButton />
             </div>
             <div className="fan">
-              {FRONT.map(([name, title]) => <figure key={name}><Picture name={name} eager /><figcaption>{title}</figcaption></figure>)}
+              {FRONT.map(([name, title, alt]) => <figure key={name}><Picture name={name} alt={alt} eager /><figcaption>{title}</figcaption></figure>)}
             </div>
           </div>
         </section>
@@ -64,7 +86,7 @@ export default function Home() {
         <section className="wrap">
           <h2>A card for every occasion</h2>
           <ul className="occasions">
-            {OCCASIONS.map(([name, label]) => <li key={name}><Picture name={name} /><h3>{label}</h3></li>)}
+            {OCCASIONS.map(([name, label, alt]) => <li key={name}><Picture name={name} alt={alt} /><h3>{label}</h3></li>)}
           </ul>
         </section>
 

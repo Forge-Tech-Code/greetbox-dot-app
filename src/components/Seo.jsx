@@ -2,7 +2,7 @@ import { Head } from 'vite-react-ssg'
 import { site } from '../siteInfo'
 
 /** Per-page <head>. index.html keeps only what every page shares. */
-export default function Seo({ title, description, path = '' }) {
+export default function Seo({ title, description, path = '', jsonLd }) {
   const url = site.url && `${site.url}${path}`
   return (
     <Head>
@@ -19,6 +19,7 @@ export default function Seo({ title, description, path = '' }) {
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content="Greetbox: three greeting cards side by side" />
       <meta name="twitter:card" content="summary_large_image" />
+      {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
     </Head>
   )
 }
