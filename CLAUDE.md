@@ -15,7 +15,8 @@ source ~/.nvm/nvm.sh && nvm use 26 && npm ci && npm run build && npm test
 `npm run build && npm test` is the gate, and `.github/workflows/ci.yml` runs it on every push. The tests read the
 **built** site, so build first. Locally, `CHROMIUM_PATH=/usr/bin/google-chrome npm test` skips the browser download.
 
-- `tests/general.test.mjs`, `browser.test.mjs` and `lib.mjs` are the same in all the app sites.
+- `tests/general.test.mjs`, `browser.test.mjs` and `lib.mjs` are the same in all ten sites: a change to one
+  goes in all of them.
 - `tests/page.test.mjs` holds this site's own rules. `tests/site.config.mjs` holds its pages and domain.
 - When a test fails, fix the page, not the test, unless the rule itself changed.
 
