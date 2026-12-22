@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 The website for **Greetbox**, an Android app for sending greeting cards. Vite, React and vite-react-ssg, plain CSS in
-`src/index.css`. Same shape as the other app sites (`../booknook-dot-lol`, `../pomalo-web`, `../tend-web`, `../sprig-web`).
+`src/index.css`. Same shape as the other app sites (`../booknook-dot-lol`, `../pomalo-dot-lifestyle`, `../tendapp-dot-xyz`, `../sprig-dot-quest`).
 
 **This repo is public.** Only the website belongs here: no app code, no secrets, nothing about where the app's code
 lives or how it is built. Commit messages carry no `Co-Authored-By` or session trailers.
