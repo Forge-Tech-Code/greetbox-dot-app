@@ -6,7 +6,7 @@ export default function Privacy() {
   return (
     <Prose title="Privacy at Greetbox">
       <Seo title="Privacy · Greetbox" description="What Greetbox keeps when you make, send or schedule a card, who helps us, and how to delete it." path="privacy/" />
-    <p className="lede">For the Greetbox app and greetbox.app, made by Forge-Tech LLC. Last changed on 21 December 2026.</p>
+    <p className="lede">For the Greetbox app and greetbox.app, made by Forge-Tech LLC. Last changed on 25 December 2026.</p>
       <p>You can make and send cards without an account. We show no ads, we do not track you, and we never sell what we know about you.</p>
 
       <h2>When you make a card</h2>
@@ -25,6 +25,9 @@ export default function Privacy() {
       </ul>
       <p>We use this only to log you in, to send your card and to stop misuse. The person who gets the card sees your name and your email address.</p>
       <p><strong>We delete a scheduled card 30 days after it was due to go out.</strong> We delete a card you cancel straight away. We keep your email address until you delete your account.</p>
+
+      <h2>When you save a birthday</h2>
+      <p>The name and the day are kept only on your phone, to remind you. We never see them. They go when you remove them or remove the app. When you log out or delete your account, we ask if you want to remove them too.</p>
 
       <h2>If someone sent you a card</h2>
       <p>We have your email address only because the sender gave it to us, and we use it only to send that card. It is deleted with the card. You can ask us to delete it sooner.</p>
