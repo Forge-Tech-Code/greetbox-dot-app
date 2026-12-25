@@ -46,7 +46,7 @@ export default function Privacy() {
 
       <h2 id="delete">Delete your account</h2>
       <p>In the app, open <strong>Menu</strong>, then <strong>My scheduled cards</strong>, log in, then choose <strong>Delete my account</strong>. Your account and all your scheduled cards are deleted straight away, and cards that are still waiting will not go out. Copies in backups, and in Resend's records, are gone within about 37 days.</p>
-      <p>If you can't log in or no longer have the app, write to us at <a href="mailto:info@forge-tech.dev">info@forge-tech.dev</a> from the same email address and we will do it for you.</p>
+      <p>If you can't log in or no longer have the app, write to us at <a href="mailto:info@forge-tech.dev">info@forge-tech.dev</a> from the same email address and we will do it for you. If you email us to delete your account, we can't remove the birthdays saved on your phone. You can remove them in the app, or by removing the app.</p>
 
       <h2>Your rights</h2>
       <p>You can ask us what we have about you, and ask us to correct it, delete it or send you a copy. We use your details because we need them to do what you asked, and to keep the service safe. If you are not happy with our answer, you can complain to the data protection office in your country.</p>
